@@ -1,5 +1,4 @@
 const { Data } = require('../readfile.js');
-
 class WayPointMap {
   constructor(waypoints) {
     this.len = waypoints.length;
@@ -23,11 +22,6 @@ function findNextPtr(start, indices) {
     return indices[0];
 }
 
-let program = new Data('d02/data.txt');
-//let program = new Data('d02/example.txt');
-const wayPoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
-const wayPointMap = new WayPointMap(wayPoints);
-
 function part1() {
     let loop = 0;
     let tail = 0;
@@ -43,8 +37,6 @@ function part1() {
     }
     return loop * wayPoints.length + tail;
 }
-
-console.log("Part 1: \n%d", part1());
 
 function part2() {
     let stepMaps = new Map();
@@ -70,14 +62,14 @@ function part2() {
                 selectNext = key;
                 currMax = val;
             } else {
-            break;
+                break;
             }
         }
-        if (currMax === -1) {
+        if (currMax != -1) {
+            loop++;
+        } else {
             selectNext = sortedKeys[sortedKeys.length-1][0];
             currMax = sortedKeys[sortedKeys.length-1][1];
-        } else {
-            loop++;
         }
         tail = currMax;
         stepMaps.set(selectNext, stepMaps.get(selectNext) - 1);
@@ -92,4 +84,10 @@ function part2() {
     return loop * wayPoints.length + tail;
 }
 
+const program = new Data('d02/data.txt');
+//const program = new Data('d02/example.txt');
+const wayPoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+const wayPointMap = new WayPointMap(wayPoints);
+
+console.log("Part 1: \n%d", part1());
 console.log("Part 2: \n%d", part2());
