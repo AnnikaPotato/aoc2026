@@ -1,9 +1,9 @@
 const { Data } = require('../readfile.js');
+
 class WayPointMap {
   constructor(waypoints) {
-    this.len = waypoints.length;
     this.map = new Map();
-    for (let i = 0; i < this.len; i++) {
+    for (let i = 0; i < waypoints.length; i++) {
       const waypoint = waypoints[i];
       if (!this.map.has(waypoint)) {
         this.map.set(waypoint, []);
