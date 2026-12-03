@@ -4,8 +4,6 @@ class IndicesMap {
   constructor(indices) {
     this.rcMap = new Map();
     this.treeIndices = [];
-    this.rows = indices.length;
-    this.cols = indices[0].length;
     for (let r = 0; r < indices.length; r++) {
       for (let c = 0; c < indices[r].length; c++) {
         if (indices[r][c] !== "#") {
