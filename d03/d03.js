@@ -31,15 +31,26 @@ const data = new Data('d03/data.txt');
 const indicesMap = new IndicesMap(data.lines);
 
 function part1() {
+  const trees = indicesMap.treeIndices;
   let squareCount = 0;
-  const { rows, cols } = indicesMap;
-  for (const [r, c] of indicesMap.treeIndices) {
-    const maxK = Math.min(rows - r, cols - c) - 1;
-    for (let k = 1; k <= maxK; k++) {
+  let r1 = 0;
+  let c1 = 0;
+  let r2 = 0;
+  let c2 = 0;
+
+  for (let i = 0; i < trees.length; i++) {
+    for (let j = i +1 ; j < trees.length; j++) {
+      [r1, c1] = trees[i];
+      [r2, c2] = trees[j];
+      if (r1 >= r2 || c1 >=c2) {
+        continue
+      }
+      if (r2 - r1 !== c2 - c1) {
+        continue;
+      }
       if (
-        indicesMap.isTree(r, c + k) &&
-        indicesMap.isTree(r + k, c) &&
-        indicesMap.isTree(r + k, c + k)
+        indicesMap.isTree(r1, c2) &&
+        indicesMap.isTree(r2, c1)
       ) {
         squareCount++;
       }
@@ -51,16 +62,26 @@ function part1() {
 function part2() {
   const trees = indicesMap.treeIndices;
   let count = 0;
-  for (const [r1, c1] of trees) {
-    for (const [r2, c2] of trees) {
-      if (r1 === r2 && c1 === c2) {
+  let r1 = 0;
+  let c1 = 0;
+  let r2 = 0;
+  let c2 = 0;
+  let vectorR = 0;
+  let vectorC = 0;
+
+  for (let i = 0; i < trees.length; i++) {
+    for (let j = 0 ; j < trees.length; j++) {
+      if (i === j) {
         continue;
       }
-      const deltaR = r2 - r1;
-      const deltaC = c2 - c1;
+      [r1, c1] = trees[i];
+      [r2, c2] = trees[j];
+      vectorR = r2 - r1; // (vectorR, vectorC) -> (-vectorC, vectorR) -> (-vectorR, -vectorC)
+      vectorC = c2 - c1;
+
       if (
-        indicesMap.isTree(r1 - deltaC, c1 + deltaR) &&
-        indicesMap.isTree(r2 - deltaC, c2 + deltaR)
+        indicesMap.isTree(r2 - vectorC, c2 + vectorR) &&
+        indicesMap.isTree(r2 - vectorC - vectorR, c2 + vectorR - vectorC)
       ) {
         count++;
       }
