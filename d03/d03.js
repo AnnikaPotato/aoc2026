@@ -24,10 +24,6 @@ class IndicesMap {
   }
 }
 
-const data = new Data('d03/data.txt');
-//const data = new Data('d03/example.txt');
-const indicesMap = new IndicesMap(data.lines);
-
 function part1() {
   const trees = indicesMap.treeIndices;
   let squareCount = 0;
@@ -88,5 +84,9 @@ function part2() {
   return count / 4;
 }
 
+
+const data = new Data('d03/data.txt');
+//const data = new Data('d03/example.txt');
+const indicesMap = new IndicesMap(data.lines);
 console.log("Part 1: \n%d", part1());
 console.log("Part 2: \n%d", part2());
