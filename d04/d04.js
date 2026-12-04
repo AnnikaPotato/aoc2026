@@ -12,7 +12,7 @@ function matchSubset(end, data) {
     if (data[i] === "?") {
       continue;
     }
-    if (subset[ptr] ==="?") {
+    if (subset[ptr] === "?") {
       subset[ptr] = data[i];
       continue;
     }
