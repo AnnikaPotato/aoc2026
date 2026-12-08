@@ -39,13 +39,16 @@ function part2() {
 }
 
 function dp(password, index) {
-  if (memo.has(index)) return memo.get(index);
-  if (index < password.length) return password[index];
-  const { n, c } = breakdownIndex(index - password.length);
+  if (memo.has(index)) {
+    return memo.get(index)
+  };
+  if (index < password.length) {
+    return password[index]
+  };
+  let { n, c } = breakdownIndex(index - password.length);
   let ans = dp(password, n + (n - c));
   memo.set(index, ans);
   return ans;
-
 }
 
 // the length growth of the password is 1 + 2 + 3 + ... + n, 
