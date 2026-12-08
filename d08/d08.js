@@ -1,0 +1,70 @@
+const { Data } = require('../readfile.js');
+
+function part1() {
+  let password = Array(passwordStart + passwordLen);
+  for (let i = 0; i < seed.length; i++) {
+    password[i] = seed[i];
+  }
+  let subStringLen = 1;
+  let leftPtr = 0;
+  let rightPtr = leftPtr + subStringLen;
+  let ptr = seed.length;
+  while (ptr < password.length) {
+    for (let i = rightPtr - 1; i >= leftPtr; i--) {
+      password[ptr] = password[i];
+      ptr++;
+      if (ptr >= password.length) break;
+    }
+    leftPtr++;
+    subStringLen++;
+    rightPtr = leftPtr + subStringLen;
+  }
+  return password.slice(passwordStart-1, passwordStart + passwordLen-1).join('');
+}
+
+function part2() {
+  let password = Array(seed.length + 1);
+  password[0] = '-';
+  for (let i = 0; i < seed.length; i++) {
+    password[i + 1] = seed[i];
+  }
+
+  let ans = [];
+  const newPasswordStart = 100000000000000 + passwordStart;
+
+  for (let i = 0; i < passwordLen; i++) {
+    ans.push(dp(seed, newPasswordStart - 1 + i));
+  }
+  return ans.join('');
+}
+
+function dp(password, index) {
+  if (index < password.length) return password[index];
+  const { n, c } = breakdownIndex(index - password.length);
+  return dp(password, n + (n - c));
+
+}
+
+// the length growth of the password is 1 + 2 + 3 + ... + n, 
+// thus, the new character is copied from the previous substring of length n
+function breakdownIndex(index) {
+  // index = n * (n + 1) / 2 + c, where n is the largest integer with
+  // n * (n + 1) / 2 <= index, so 0 <= c <= n
+  let n = Math.floor((Math.sqrt(8 * index + 1) - 1) / 2);
+  // correct for floating point error
+  while (n * (n + 1) / 2 > index) n--;
+  while ((n + 1) * (n + 2) / 2 <= index) n++;
+  const c = index - n * (n + 1) / 2;
+  return { n, c };
+}
+
+
+
+const data = new Data('d08/data.txt');
+//const data = new Data('d08/example.txt');
+const seed = data.lines[0].split(':')[1].trim();
+const passwordLen = Number(data.lines[2].split(':')[1].trim());
+const passwordStart = Number(data.lines[1].split(':')[1].trim());
+
+console.log("Part 1: \n%s", part1());
+console.log("Part 2: \n%s", part2());
