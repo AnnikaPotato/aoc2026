@@ -39,14 +39,17 @@ function part2() {
 }
 
 function dp(password, index) {
+  if (memo.has(index)) return memo.get(index);
   if (index < password.length) return password[index];
   const { n, c } = breakdownIndex(index - password.length);
-  return dp(password, n + (n - c));
+  let ans = dp(password, n + (n - c));
+  memo.set(index, ans);
+  return ans;
 
 }
 
 // the length growth of the password is 1 + 2 + 3 + ... + n, 
-// thus, the new character is copied from the previous substring of length n
+// thus, the new character in substring n + 1 is copied from the previous substring of length n
 function breakdownIndex(index) {
   // index = n * (n + 1) / 2 + c, where n is the largest integer with
   // n * (n + 1) / 2 <= index, so 0 <= c <= n
@@ -65,6 +68,7 @@ const data = new Data('d08/data.txt');
 const seed = data.lines[0].split(':')[1].trim();
 const passwordLen = Number(data.lines[2].split(':')[1].trim());
 const passwordStart = Number(data.lines[1].split(':')[1].trim());
+const memo = new Map();
 
 console.log("Part 1: \n%s", part1());
 console.log("Part 2: \n%s", part2());
