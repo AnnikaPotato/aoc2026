@@ -51,8 +51,8 @@ function dp(password, index) {
   return ans;
 }
 
-// the length growth of the password is 1 + 2 + 3 + ... + n, 
-// thus, the new character in substring n + 1 is copied from the previous substring of length n
+// the length growth of tail is 1 + 2 + 3 + ... + n, 
+// thus, the new character in substring n is copied from the previous substring of length n - 1 (position reversed, obviously), ...
 function breakdownIndex(index) {
   // index = n * (n + 1) / 2 + c, where n is the largest integer with
   // n * (n + 1) / 2 <= index, so 0 <= c <= n
