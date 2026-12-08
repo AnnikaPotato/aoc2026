@@ -25,15 +25,15 @@ function part1() {
 function part2() {
   let grid = [];
   let len = Math.sqrt(matrix.size);
-  let middle = Math.floor(len / 2);
   for (let i = 0; i < len; i++) {
     grid.push(new Array(len).fill(0));
   }
-  grid[middle][middle] = part1();
   
   let corners = getCorners(matrix);
+  // randomly assign the first corner to the top-left of the grid
   grid[0][0] = corners[0];
   corners.splice(0, 1);
+  // the bottom-right corner should be the farthest from the top-left corner. not interchangable with other corners
   let nodeByDist = [...countPathsFromPoint(matrix, grid[0][0]).entries()].sort((a, b) => a[1] - b[1]).map(([key]) => key);
   grid[len-1][len-1] = nodeByDist[nodeByDist.length - 1];
   for (let i = 0; i < corners.length; i++) {
@@ -42,10 +42,11 @@ function part2() {
       break;
     }
   }
+  // assign the remaining two corners. order does not matter.
   grid[len-1][0] = corners[0];
   grid[0][len-1] = corners[1];
 
-  // fill borders
+  // fill two vertical borders.
   for (let c of [0, len - 1]) {
     let fromTop = countPathsFromPoint(matrix, grid[0][c]);
     let fromBottom = countPathsFromPoint(matrix, grid[len-1][c]);
@@ -88,9 +89,8 @@ function part2() {
       }
     }
   }
-  // x = column, y = row
-  // a*x1 + c = 47; a*x2 + c = 29; a*x3 + c = 56;
-  // a*y1 + c = 30; a*y2 + c = 59; a*y3 + c = 35;
+  // Ax1 + C = 47; Ax2 + C = 29; Ax3 + C = 56;
+  // Ay1 + C = 30; Ay2 + C = 59; Ay3 + C = 35;
   let solve = (p1, v1, p2, v2) => {
     const a = (v1 - v2) / (p1 - p2);
     return { a, c: v1 - a * p1 };
