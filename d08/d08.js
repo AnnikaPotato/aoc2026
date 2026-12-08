@@ -52,10 +52,11 @@ function dp(password, index) {
 }
 
 // the length growth of tail is 1 + 2 + 3 + ... + n, 
-// thus, the new character in substring n is copied from the previous substring of length n - 1 (position reversed, obviously), ...
+// thus, the new substring starting at index x is copied from the previous substring starting from n.
 function breakdownIndex(index) {
   // x = n * (n + 1) / 2 + c => n^2 + n - 2 * x = 0
-  // x = (-b +- sqrt(b^2 - 4 * a * c)) / (2 * a)
+  // x = (-b +- sqrt(b^2 - 4 * a * c)) / (2 * a).
+  // x should be greater than 0 so the negative root is dropped
   let n = Math.floor((Math.sqrt(8 * index + 1) - 1) / 2);
   // get the position within the current substring of length n
   while (n * (n + 1) / 2 > index) n--;
