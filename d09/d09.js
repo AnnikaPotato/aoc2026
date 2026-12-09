@@ -28,8 +28,10 @@ function part2() {
       break;
     }
     for (let ends of lineEnds) {
-      for (let i = 0; i < ends.length; i += 2) {
-        applyRestrictionsByEnds(ends[i], ends[i + 1], matrix[0].length, matrix.length);
+      for (let i = 0; i < ends.length; i++) {
+        for (let j = i + 1; j < ends.length; j++) {
+          applyRestrictionsByEnds(ends[i], ends[j], matrix[0].length, matrix.length);
+        }
       }
     }
   }  
