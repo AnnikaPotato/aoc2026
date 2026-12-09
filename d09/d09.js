@@ -29,15 +29,15 @@ function part2() {
     }
     for (let ends of lineEnds) {
       for (let i = 0; i < ends.length; i += 2) {
-        expandEnds(ends[i], ends[i + 1], matrix[0].length, matrix.length);
+        applyRestrictionsByEnds(ends[i], ends[i + 1], matrix[0].length, matrix.length);
       }
     }
   }  
   return calculateTime();
 }
 
-function expandEnds( p1, p2, rowLen, colLen) {
-  function restoreNeighbor(r, c) {
+function applyRestrictionsByEnds( p1, p2, rowLen, colLen) {
+  function restoreNeighbors(r, c) {
     let directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
     let stack = [[r, c]];
     let seen = new Set();
@@ -68,6 +68,7 @@ function expandEnds( p1, p2, rowLen, colLen) {
   let [r1, c1] = [Math.floor(p1 / rowLen), p1 % colLen];
   let [r2, c2] = [Math.floor(p2 / rowLen), p2 % colLen];
   // ends cannot be connected, otherwise inner circuit would be formed
+  // thus, remove the possibility of connecting these ends directly here
   if (r2 - r1 === 1 && c1 === c2) {
       matrix[r1][c1].delete(Direction.Down);
       matrix[r2][c2].delete(Direction.Up);
@@ -75,8 +76,14 @@ function expandEnds( p1, p2, rowLen, colLen) {
       matrix[r1][c1].delete(Direction.Right);
       matrix[r2][c2].delete(Direction.Left);
   }
-  restoreNeighbor(r1, c1);
-  restoreNeighbor(r2, c2);
+
+  // if the connections of the ends are fixed, check if their neighboring tiles have exact connection because of the restriction.
+  if (matrix[r1][c1].size === 2) {
+    restoreNeighbors(r1, c1);
+  }
+  if (matrix[r2][c2].size === 2) {
+    restoreNeighbors(r2, c2);
+  }
 }
 
 function getLineEnds() {
