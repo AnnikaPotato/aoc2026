@@ -1,10 +1,30 @@
 const { Data } = require('../readfile.js');
 
-const NumberMIN_VALUE = -Number.MAX_VALUE;
-const NumberMAX_VALUE = Number.MAX_VALUE;
 
 function part1(x) {
-  return helper(x)
+  let node = new Node();
+  let c = 0;
+  let xSign = 1;
+  for (let line of data.lines) {
+    node =initializationLine(line);
+    if (node.condition === '') {
+      c = c * node.xSign + node.opValue
+      xSign = node.xSign * xSign
+      continue;
+    }
+
+    let cutoff = node.condValue - c
+    if (node.condition === '>' && xSign * x > cutoff) {
+      c = c * node.xSign + node.opValue
+      xSign = node.xSign * xSign
+      continue;
+    }
+    if (node.condition === '<' && xSign * x < cutoff) {
+      c = c * node.xSign + node.opValue
+      xSign = node.xSign * xSign
+    }
+  }
+  return c + xSign * x;
 }
 
 function part2(x) {
@@ -13,20 +33,14 @@ function part2(x) {
 
 class Node {
   constructor() {
-      this.C = 0;
-      this.xSign = 1;
+    this.condition = '';
+    this.condValue = 0;
+    this.opValue = 0;
+    this.xSign = 1;
   }
 }
 
-function helper(x) {
-  let node = new Node();
-  for (let line of data.lines) {
-    node =initializationLine(x, node, line);
-  }
-  return node.C + node.xSign * x;
-}
-
-function initializationLine(x, node, line) {
+function initializationLine(line) {
   var eqStr, conditionStr;
   [_, eqStr] = line.split(' = ');
   [eqStr, conditionStr] = eqStr.split(' if ');
@@ -37,24 +51,14 @@ function initializationLine(x, node, line) {
     [cond, condValue] = parseCondition(conditionStr);
   }
   let [xSign, opValue] = parseEquation(eqStr);
-  
-  if (cond === '') {
-    node.C = node.C * xSign + opValue
-    node.xSign = node.xSign * xSign
-  }
 
-  let cutoff = condValue - node.C
-  if (cond === '>' && node.xSign * x > cutoff) {
-    node.C = node.C * xSign + opValue
-    node.xSign = node.xSign * xSign
-  }
-  if (cond === '<' && node.xSign * x < cutoff) {
-    node.C = node.C * xSign + opValue
-    node.xSign = node.xSign * xSign
-  }
+  let node = new Node();
+  node.condition = cond;
+  node.condValue = condValue;
+  node.opValue = opValue;
+  node.xSign = xSign;
   return node;
 }
-
 
 
 function parseEquation(s) {
@@ -80,7 +84,7 @@ function parseCondition(s) {
   return [m[1], Number(m[2])];
 }
 
-//const data = new Data('d11/data.txt');
-const data = new Data('d11/example.txt');
+const data = new Data('d11/data.txt');
+//const data = new Data('d11/example.txt');
 console.log("Part 1: \n%d", part1(2026));
 console.log("Part 2: \n%d", part2(2026));
