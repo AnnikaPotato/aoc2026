@@ -28,7 +28,47 @@ function part1(x) {
 }
 
 function part2(x) {
+  let nodes = [];
+  for (let i = data.lines.length - 1; i >= 0; i--) {
+    nodes.push(initializationLine(data.lines[i]));
+  }
 
+  let candidates = new Set();
+  candidates.add(x);
+  var nextCandidates;
+  var possibleX;
+  for (let node of nodes) {
+    nextCandidates = new Set();
+    for (let cand of candidates) {
+      if (node.condition === '') {
+        nextCandidates.add(getXFromResult(node, cand));
+        continue;
+      }
+
+      possibleX = getXFromResult(node, cand);
+      if (fulfillCondition(node, possibleX)) {
+        nextCandidates.add(possibleX);
+      }
+      if (!fulfillCondition(node, cand)) {
+        nextCandidates.add(cand);
+      }
+    }
+    candidates = nextCandidates;
+  }
+  return nextCandidates.size;
+}
+
+function fulfillCondition(node, x) {
+  if (node.condition === '>' && x > node.condValue) return true;
+  if (node.condition === '<' && x < node.condValue) return true;
+  return false;
+}
+
+function getXFromResult(node, res) {
+  // ax + c = res
+  // ax = res - c
+  // x = (res - c) / a
+  return (res - node.opValue) * node.xSign;
 }
 
 class Node {
