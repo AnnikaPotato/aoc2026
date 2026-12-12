@@ -1,8 +1,5 @@
 const { Data } = require('../readfile.js');
 
-const NumberMIN_VALUE = -Number.MAX_VALUE;
-const NumberMAX_VALUE = Number.MAX_VALUE;
-
 function part1(x) {
   return helper(x)
 }
